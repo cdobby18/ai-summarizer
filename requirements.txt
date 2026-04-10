@@ -1,0 +1,6 @@
+streamlit
+pypdf2
+spacy
+transformers
+torch
+nltk
