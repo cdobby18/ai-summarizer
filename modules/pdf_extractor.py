@@ -1,12 +1,13 @@
 import PyPDF2
 
+
 def extract_text_from_pdf(uploaded_file):
-
     pdf_reader = PyPDF2.PdfReader(uploaded_file)
-
-    text = ""
+    text_parts = []
 
     for page in pdf_reader.pages:
-        text in page.extract_text()
+        page_text = page.extract_text()
+        if page_text:
+            text_parts.append(page_text)
 
-    return text
+    return "\n".join(text_parts)
